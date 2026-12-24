@@ -1,0 +1,17 @@
+
+[Unit]
+Description=i3 Window Manager on :1
+After=xvnc.service
+Requires=xvnc.service
+
+[Service]
+Type=simple
+Environment=DISPLAY=:1
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
+ExecStartPre=/usr/bin/sleep 1
+ExecStart=/usr/bin/i3
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

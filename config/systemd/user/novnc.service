@@ -1,0 +1,14 @@
+
+[Unit]
+Description=noVNC Web Bridge (port 6080 -> :5901)
+After=xvnc.service
+Requires=xvnc.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/noVNC/utils/novnc_proxy --vnc 127.0.0.1:5901 --listen 0.0.0.0:6080
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

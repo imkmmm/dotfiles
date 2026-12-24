@@ -1,0 +1,13 @@
+
+[Unit]
+Description=TigerVNC X11 Server (:1)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/Xvnc :1 -geometry 1600x900 -depth 24 -localhost -rfbauth %h/.vnc/passwd
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

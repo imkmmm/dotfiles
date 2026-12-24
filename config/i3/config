@@ -1,0 +1,91 @@
+set $mod Mod1
+font pango:JetBrainsMono Nerd Font 10
+
+gaps inner 14
+gaps outer 6
+default_border pixel 2
+default_floating_border pixel 2
+
+set $bg       #1a1b26
+set $bg_alt   #24283b
+set $fg       #c0caf5
+set $blue     #7aa2f7
+set $purple   #bb9af7
+set $muted    #292e42
+set $red      #f7768e
+
+client.focused          $blue    $bg_alt  $fg   $purple   $blue
+client.focused_inactive $muted   $bg      $fg   $muted    $muted
+client.unfocused        $muted   $bg      $fg   $muted    $muted
+client.urgent           $red     $red     $bg   $red      $red
+client.background       $bg
+
+floating_modifier $mod
+bindsym $mod+Return exec xfce4-terminal
+bindsym $mod+Shift+q kill
+bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+w exec --no-startup-id ~/.local/bin/cycle-wallpaper.sh
+
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+bindsym $mod+b split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+# Autostart compositor, wallpaper, notifications, and floating bar
+exec_always --no-startup-id sh -c 'pkill -x picom; sleep 0.2; picom --config ~/.config/picom/picom.conf >/tmp/picom.log 2>&1 &'
+exec_always --no-startup-id sh -c 'pkill -x dunst; dunst >/tmp/dunst.log 2>&1 &'
+exec_always --no-startup-id feh --bg-fill ~/.cache/current-wallpaper
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+
+# Resize mode (Alt + R, then h/j/k/l or arrows, Esc/Enter to exit)
+mode "resize" {
+    bindsym h resize shrink width 5 px or 5 ppt
+    bindsym j resize grow height 5 px or 5 ppt
+    bindsym k resize shrink height 5 px or 5 ppt
+    bindsym l resize grow width 5 px or 5 ppt
+
+    bindsym Left  resize shrink width 5 px or 5 ppt
+    bindsym Down  resize grow height 5 px or 5 ppt
+    bindsym Up    resize shrink height 5 px or 5 ppt
+    bindsym Right resize grow width 5 px or 5 ppt
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
