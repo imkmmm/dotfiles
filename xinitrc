@@ -10,4 +10,5 @@ if [ -n "${XRDP_SESSION:-}" ] && [ -x /usr/lib/pipewire-module-xrdp/load_pw_modu
   /usr/lib/pipewire-module-xrdp/load_pw_modules.sh >/tmp/xrdp-pw.log 2>&1 &
 fi
 
+xset s off -dpms 2>/dev/null || true
 exec i3
